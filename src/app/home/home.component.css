@@ -1,4 +1,4 @@
-/* 🌌 Hero Section */
+/* Hero Section */
 .hero-section {
   height: 90vh;
   background: url('../../assets/images/homepage3.jpg') center/cover no-repeat;
@@ -15,7 +15,7 @@
   z-index: 2;
 }
 
-/* ✨ Hover effect for cards */
+/* Hover effect for cards */
 .hover-zoom {
   transition: transform 0.3s ease;
 }
@@ -24,13 +24,13 @@
   transform: scale(1.05);
 }
 
-/* ℹ️ About Section */
+/*  About Section */
 .about-section img {
   max-width: 100%;
   border-radius: 10px;
 }
 
-/* 📞 Contact Section */
+/* Contact Section */
 .contact-section {
   background: linear-gradient(135deg, #1a1a1a, #222);
 }
