@@ -5,7 +5,7 @@ import { ProductService } from '../../services/product/product.service';
 import { AuthService } from '../../services/auth/auth.service';
 import { Router } from '@angular/router';
 import { ProductCardComponent } from '../product-card/product-card.component';
-
+import { CartService } from '../../services/cart/cart.service';
 @Component({
   selector: 'app-product-list',
   standalone: true,
@@ -19,7 +19,8 @@ export class ProductListComponent implements OnInit {
   constructor(
     private productService: ProductService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private cartService: CartService
   ) {}
 
   ngOnInit() {
@@ -31,6 +32,7 @@ export class ProductListComponent implements OnInit {
       alert('You must log in first!');
       this.router.navigate(['/login']);
     } else {
+      this.cartService.addToCart(product);
       alert(`${product.name} added to cart!`);
     }
   }

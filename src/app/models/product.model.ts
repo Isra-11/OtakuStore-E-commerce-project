@@ -8,4 +8,5 @@ export interface Product {
   stock?: number; 
   rating?: number; 
   isFeatured?: boolean; 
+  quantity?: number;
 }

@@ -1,11 +1,56 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { Product } from '../models/product.model';
+import { CartService } from '../services/cart/cart.service';
+import { CommonModule } from '@angular/common'; 
 
 @Component({
   selector: 'app-cart',
-  imports: [],
+  imports:[CommonModule],
   templateUrl: './cart.component.html',
-  styleUrl: './cart.component.css'
+  styleUrls: ['./cart.component.css']
 })
-export class CartComponent {
+export class CartComponent implements OnInit {
+  cartItems: Product[] = [];
+  shippingCost: number = 10; 
+  subtotal: number = 0;
+  total: number = 0;
 
+  constructor(private cartService: CartService, private router: Router) {}
+
+  ngOnInit(): void {
+    this.loadCart();
+  }
+
+  loadCart(): void {
+    this.cartItems = this.cartService.getCartItems();
+    this.calculateTotals();
+  }
+
+  calculateTotals(): void {
+    this.subtotal = this.cartItems.reduce(
+      (sum, item) => sum + item.price * (item.quantity || 1),
+      0
+    );
+    this.shippingCost = this.subtotal >= 100 ? 0 : 10;
+    this.total = this.subtotal + this.shippingCost;
+  }
+
+  updateQuantity(product: Product, event: any): void {
+    const newQuantity = parseInt(event.target.value);
+    if (newQuantity > 0) {
+      this.cartService.updateQuantity(product, newQuantity);
+      this.loadCart();
+    }
+  }
+
+  removeItem(product: Product): void {
+    this.cartService.removeFromCart(product.id);
+    this.loadCart();
+  }
+
+  proceedToCheckout(): void {
+    alert('Proceeding to payment...');
+    this.router.navigate(['/checkout']);
+  }
 }
