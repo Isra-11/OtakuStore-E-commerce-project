@@ -1,19 +1,37 @@
-import { Component } from '@angular/core';
+import { Component, OnInit , Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Product } from '../../models/product.model';
-import { PRODUCTS } from '../../data/mock-data';
+import { ProductService } from '../../services/product/product.service';
+import { AuthService } from '../../services/auth/auth.service';
+import { Router } from '@angular/router';
+import { ProductCardComponent } from '../product-card/product-card.component';
 
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ProductCardComponent],
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.css']
 })
-export class ProductListComponent {
-  products: Product[] = PRODUCTS;
+export class ProductListComponent implements OnInit {
+  @Input() products: Product[] = [];
 
-  addToCart(product: Product) {
-    alert(`${product.name} added to cart!`);
+  constructor(
+    private productService: ProductService,
+    private authService: AuthService,
+    private router: Router
+  ) {}
+
+  ngOnInit() {
+    this.products = this.productService.getProducts();
+  }
+
+  onAddToCart(product: Product) {
+    if (!this.authService.isLoggedIn()) {
+      alert('You must log in first!');
+      this.router.navigate(['/login']);
+    } else {
+      alert(`${product.name} added to cart!`);
+    }
   }
 }

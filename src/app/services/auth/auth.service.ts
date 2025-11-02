@@ -1,105 +1,46 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-
-interface MockUser {
-  id: string;
-  email: string;
-  firstName: string;
-  lastName: string;
-  address: string;
-}
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly STORAGE_KEY = 'anime_shop_auth';
-  private readonly USERS_KEY = 'anime_shop_users';
+  constructor(private router: Router) {}
 
-  currentUser = signal<MockUser | null>(null);
-  isAuthenticated = signal<boolean>(false);
+  register(user: { email: string; password: string }): boolean {
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const existingUser = users.find((u: any) => u.email === user.email);
 
-  constructor(private router: Router) {
-    this.initAuthListener();
-  }
-
-  private initAuthListener(): void {
-    const stored = localStorage.getItem(this.STORAGE_KEY);
-    if (stored) {
-      try {
-        const user = JSON.parse(stored) as MockUser;
-        this.currentUser.set(user);
-        this.isAuthenticated.set(true);
-      } catch {
-        this.clearAuth();
-      }
-    }
-  }
-
-  async signUp(email: string, password: string, firstName: string, lastName: string, address: string) {
-    await this.delay(500);
-
-    const users = this.getAllUsers();
-    if (users.some(u => u.email === email)) {
-      throw new Error('Email already registered');
+    if (existingUser) {
+      return false; 
     }
 
-    const newUser: MockUser = {
-      id: Math.random().toString(36).substr(2, 9),
-      email,
-      firstName,
-      lastName,
-      address
-    };
-
-    users.push({ ...newUser, password });
-    localStorage.setItem(this.USERS_KEY, JSON.stringify(users));
-
-    this.currentUser.set(newUser);
-    this.isAuthenticated.set(true);
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(newUser));
-
-    return { user: newUser };
+    users.push(user);
+    localStorage.setItem('users', JSON.stringify(users));
+    return true;
   }
 
-  async signIn(email: string, password: string) {
-    await this.delay(500);
+  login(email: string, password: string): boolean {
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const validUser = users.find((u: any) => u.email === email && u.password === password);
 
-    const users = this.getAllUsers();
-    const user = users.find(u => u.email === email && (u as any).password === password);
-
-    if (!user) {
-      throw new Error('Invalid email or password');
+    if (validUser) {
+      localStorage.setItem('currentUser', JSON.stringify(validUser));
+      return true;
     }
-
-    const { password: _, ...userWithoutPassword } = user as any;
-    const mockUser: MockUser = userWithoutPassword;
-
-    this.currentUser.set(mockUser);
-    this.isAuthenticated.set(true);
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(mockUser));
-
-    return { user: mockUser };
+    return false;
   }
 
-  async signOut() {
-    await this.delay(300);
-    this.clearAuth();
-    this.router.navigate(['/']);
+  logout() {
+    localStorage.removeItem('currentUser');
+    this.router.navigate(['/login']);
   }
 
-  private clearAuth(): void {
-    this.currentUser.set(null);
-    this.isAuthenticated.set(false);
-    localStorage.removeItem(this.STORAGE_KEY);
+  getCurrentUser() {
+    return JSON.parse(localStorage.getItem('currentUser') || 'null');
   }
 
-  private getAllUsers(): Array<MockUser & { password: string }> {
-    const stored = localStorage.getItem(this.USERS_KEY);
-    return stored ? JSON.parse(stored) : [];
-  }
-
-  private delay(ms: number): Promise<void> {
-    return new Promise(resolve => setTimeout(resolve, ms));
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem('currentUser');
   }
 }

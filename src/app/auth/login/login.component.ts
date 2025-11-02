@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators,ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { NgIf } from '@angular/common';
+import { AuthService } from '../../services/auth/auth.service';
 @Component({
   selector: 'app-login',
   imports:[ReactiveFormsModule,RouterLink,NgIf],
@@ -12,7 +13,7 @@ export class LoginComponent {
   loginForm!: FormGroup;
   submitted = false;
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(private fb: FormBuilder,   private authService: AuthService, private router: Router) {
     this.createForm();
   }
 
@@ -23,27 +24,21 @@ export class LoginComponent {
     });
   }
   onLogin() {
-    this.submitted = true;
+  this.submitted = true;
 
-    if (this.loginForm.invalid) return;
+  if (this.loginForm.invalid) return;
 
-    const { email, password } = this.loginForm.value;
-    const storedUser = localStorage.getItem('user');
+  const { email, password } = this.loginForm.value;
+  const success = this.authService.login(email, password);
 
-    if (storedUser) {
-      const user = JSON.parse(storedUser);
-
-      if (user.email === email && user.password === password) {
-        alert('✅ Login successful!');
-        this.router.navigate(['/']);
-      } else {
-        alert('❌ Incorrect email or password.');
-      }
+    if (success) {
+      alert('✅ Login successful!');
+      this.router.navigate(['/']);
     } else {
-      alert('⚠️ No registered user found. Please register first.');
-      this.router.navigate(['/register']);
+      alert('❌ Incorrect email or password.');
     }
-  }
+}
+
 
 
   get f() {

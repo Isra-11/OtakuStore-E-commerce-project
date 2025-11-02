@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router,RouterLink } from '@angular/router';
 import { NgIf } from '@angular/common';
+import { AuthService } from '../../services/auth/auth.service';
 @Component({
   selector: 'app-register',
   imports:[ReactiveFormsModule,RouterLink,NgIf],
@@ -12,7 +13,7 @@ export class RegisterComponent {
   registerForm!: FormGroup;
   submitted = false;
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(private fb: FormBuilder,private authService:AuthService, private router: Router) {
     this.createForm();
   }
 
@@ -35,10 +36,16 @@ export class RegisterComponent {
     this.submitted = true;
 
     if (this.registerForm.invalid) return;
+    const { email, password } = this.registerForm.value;
+    const success = this.authService.register({ email, password });
 
-    localStorage.setItem('user', JSON.stringify(this.registerForm.value));
-    alert('🎉 Registration successful!');
-    this.router.navigate(['/login']);
+    if (success) {
+      alert('✅ Registration successful! You can now log in.');
+      this.router.navigate(['/login']);
+    } else {
+      alert('⚠️ Email already exists!');
+    }
+
   }
 
   get f() {

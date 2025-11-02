@@ -1,0 +1,62 @@
+<div class="container my-5">
+  <h2 class="fw-bold text-center mb-4"> Product Catalogue</h2>
+
+  <!-- Filtres -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">Category</label>
+      <select class="form-select" [(ngModel)]="searchTerm" (change)="applyFilters()">
+        <option value="">All</option>
+        <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">Price Range</label>
+      <div class="d-flex align-items-center gap-2">
+        <input type="number" [(ngModel)]="minPrice" class="form-control" placeholder="Min" (change)="applyFilters()">
+        <input type="number" [(ngModel)]="maxPrice" class="form-control" placeholder="Max" (change)="applyFilters()">
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">Min Rating</label>
+      <select class="form-select" [(ngModel)]="minRating" (change)="applyFilters()">
+        <option *ngFor="let r of [0, 1, 2, 3, 4, 5]" [value]="r">⭐ {{ r }}+</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">Sort By</label>
+      <select class="form-select" [(ngModel)]="sortOption" (change)="applyFilters()">
+        <option value="default">Default</option>
+        <option value="priceAsc">Price ↑</option>
+        <option value="priceDesc">Price ↓</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <app-product-list [products]="filteredProducts"></app-product-list>
+
+  <!-- Pagination -->
+  <div class="d-flex justify-content-center mt-4">
+    <nav>
+      <ul class="pagination">
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <button class="page-link" (click)="changePage(currentPage - 1)">Previous</button>
+        </li>
+
+        <li class="page-item" [class.active]="i === currentPage"
+            *ngFor="let i of [].constructor(Math.ceil(allProducts.length / pageSize)); let idx = index">
+          <button class="page-link" (click)="changePage(idx + 1)">{{ idx + 1 }}</button>
+        </li>
+
+        <li class="page-item" [class.disabled]="currentPage >= allProducts.length / pageSize">
+          <button class="page-link" (click)="changePage(currentPage + 1)">Next</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

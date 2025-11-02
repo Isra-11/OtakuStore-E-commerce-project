@@ -5,7 +5,7 @@ export interface Product {
   price: number;
   image: string;
   category: string;
-  stock?: number; // optionnel : quantité disponible
-  rating?: number; // optionnel : note moyenne
-  isFeatured?: boolean; // optionnel : produit mis en avant
+  stock?: number; 
+  rating?: number; 
+  isFeatured?: boolean; 
 }
