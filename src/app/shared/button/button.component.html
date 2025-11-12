@@ -1,1 +1,16 @@
-<p>button works!</p>
+<button
+  [attr.type]="type"
+  [ngClass]="classes"
+  [attr.aria-label]="ariaLabel || null"
+  [disabled]="disabled || loading"
+  (click)="onClick($event)"
+>
+  <span
+    *ngIf="loading"
+    class="spinner-border spinner-border-sm align-middle me-2"
+    role="status"
+    aria-hidden="true"
+  ></span>
+  <ng-content></ng-content>
+  <span class="align-middle" *ngIf="label">{{ label }}</span>
+</button>

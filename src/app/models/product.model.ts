@@ -9,4 +9,8 @@ export interface Product {
   rating?: number; 
   isFeatured?: boolean; 
   quantity?: number;
+  specs?: string[]; 
+  images?: string[];
+  reviews?: { user: string; comment: string; rating: number }[];
+
 }

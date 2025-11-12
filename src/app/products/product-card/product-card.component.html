@@ -1,5 +1,5 @@
-<div class="card product-card border-0 shadow-sm h-100">
-  <img [src]="product.image" class="card-img-top p-2" alt="{{ product.name }}">
+<div class="card product-card border-0 shadow-sm h-100"  style="cursor: pointer;">
+  <img [src]="product.image" class="card-img-top p-2" (click)="goToDetails()" alt="{{ product.name }}">
 
   <div class="card-body text-center">
     <h5 class="card-title fw-bold">{{ product.name }}</h5>
@@ -7,8 +7,11 @@
     <p class="price fw-semibold mb-2">{{ product.price | currency:'TND' }}</p>
     <p class="rating text-warning mb-3">⭐ {{ product.rating }}</p>
 
-    <button class="btn btn-dark w-100" (click)="addToCart()">
-      🛒 Add to Cart
-    </button>
+    <app-button
+      variant="dark"
+      [fullWidth]="true"
+      label="🛒 Add to Cart"
+      (pressed)="addToCart()"
+    ></app-button>
   </div>
 </div>

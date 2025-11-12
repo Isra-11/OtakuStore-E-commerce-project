@@ -11,9 +11,13 @@
         [(ngModel)]="searchText"
         placeholder="Search..."
       />
-      <button class="btn btn-outline-light rounded-pill px-3">
-        🔍
-      </button>
+      <app-button
+        type="submit"
+        variant="outline-light"
+        buttonClass="rounded-pill px-3"
+        ariaLabel="Search products"
+        label="🔍"
+      ></app-button>
     </form>
   </div>
 
@@ -21,9 +25,23 @@
     <a class="nav-link text-white me-3" routerLink="/cart">
       <i class="bi bi-cart4"></i> Cart
     </a>
-    <a class="nav-link text-white" routerLink="/login">
-      <i class="bi bi-person-circle"></i> Login
-    </a>
+    <ng-container *ngIf="currentUser; else guestLinks">
+      <span class="text-white me-3">
+        👋 Welcome, <strong>{{ currentUser.email.split('@')[0] }}</strong>
+      </span>
+      <app-button
+        variant="outline-danger"
+        size="sm"
+        label="Logout"
+        (pressed)="logout()"
+      ></app-button>
+    </ng-container>
+
+    <ng-template #guestLinks>
+      <a class="nav-link text-white" routerLink="/login">
+        <i class="bi bi-person-circle"></i> Login
+      </a>
+    </ng-template>
   </div>
 </nav>
 
@@ -34,6 +52,6 @@
     <a class="nav-link text-dark fw-semibold" href="#products">Products</a>
     <a class="nav-link text-dark fw-semibold" href="#contact">Contact</a>
   </div>
-  <button class="btn btn-outline-danger btn-sm">Logout</button>
+  <!--<button class="btn btn-outline-danger btn-sm">Logout</button>-->
 
 </nav>

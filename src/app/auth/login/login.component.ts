@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators,ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { NgIf } from '@angular/common';
 import { AuthService } from '../../services/auth/auth.service';
+import { ButtonComponent } from '../../shared/button/button.component';
 @Component({
   selector: 'app-login',
-  imports:[ReactiveFormsModule,RouterLink,NgIf],
+  standalone: true,
+  imports: [ReactiveFormsModule, RouterLink, NgIf, ButtonComponent],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })

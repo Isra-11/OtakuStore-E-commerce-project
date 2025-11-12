@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { Router,RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { NgIf } from '@angular/common';
 import { AuthService } from '../../services/auth/auth.service';
+import { ButtonComponent } from '../../shared/button/button.component';
 @Component({
   selector: 'app-register',
-  imports:[ReactiveFormsModule,RouterLink,NgIf],
+  standalone: true,
+  imports: [ReactiveFormsModule, RouterLink, NgIf, ButtonComponent],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
@@ -22,7 +24,8 @@ export class RegisterComponent {
       name: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', [Validators.required]]
+      confirmPassword: ['', [Validators.required]],
+      address: ['', [Validators.required, Validators.minLength(5)]]
     }, { validators: this.passwordMatchValidator });
   }
 
@@ -36,8 +39,8 @@ export class RegisterComponent {
     this.submitted = true;
 
     if (this.registerForm.invalid) return;
-    const { email, password } = this.registerForm.value;
-    const success = this.authService.register({ email, password });
+    const { email, password, address } = this.registerForm.value;
+    const success = this.authService.register({ email, password, address });
 
     if (success) {
       alert('✅ Registration successful! You can now log in.');

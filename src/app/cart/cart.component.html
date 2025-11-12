@@ -1,9 +1,14 @@
+<app-header></app-header>
 <div class="cart-container">
   <h2>🛒 Your Shopping Cart</h2>
 
   <div *ngIf="cartItems.length === 0" class="empty-cart">
     <p>Your cart is empty.</p>
-    <button routerLink="/catalogue" class="btn">Go Shopping</button>
+    <app-button
+      variant="outline-primary"
+      routerLink="/catalogue"
+      label="Go Shopping"
+    ></app-button>
   </div>
 
   <div *ngIf="cartItems.length > 0">
@@ -24,7 +29,13 @@
           <p>Subtotal: {{ item.price * (item.quantity || 1) | currency }}</p>
         </div>
 
-        <button class="remove-btn" (click)="removeItem(item)">Remove</button>
+        <app-button
+          variant="danger"
+          size="sm"
+          buttonClass="px-3"
+          label="Remove"
+          (pressed)="removeItem(item)"
+        ></app-button>
       </div>
     </div>
 
@@ -41,9 +52,14 @@
       <hr />
       <h4>Total: {{ total | currency }}</h4>
 
-      <button class="checkout-btn" (click)="proceedToCheckout()">
-        Proceed to Payment
-      </button>
+      <app-button
+        class="mt-2"
+        variant="primary"
+        buttonClass="py-2 px-4"
+        label="Proceed to Payment"
+        (pressed)="proceedToCheckout()"
+      ></app-button>
     </div>
   </div>
 </div>
+<app-footer></app-footer>

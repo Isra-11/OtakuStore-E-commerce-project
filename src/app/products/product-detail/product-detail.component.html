@@ -1,1 +1,111 @@
-<p>product-detail works!</p>
+<app-header></app-header>
+<div *ngIf="product" class="container mt-5">
+  <div class="row">
+    <!-- Galerie d'images -->
+    <div class="col-md-6">
+      <div class="text-center mb-3">
+        <img [src]="selectedImage" class="img-fluid rounded shadow" alt="product image" />
+      </div>
+
+      <div class="d-flex justify-content-center gap-2">
+        <img
+          *ngFor="let img of relatedImages"
+          [src]="img"
+          class="img-thumbnail gallery-img"
+          [class.selected]="img === selectedImage"
+          (click)="changeImage(img)"
+          alt="thumbnail"
+        />
+      </div>
+    </div>
+
+    <!-- Détails du produit -->
+    <div class="col-md-6">
+      <h2>{{ product.name }}</h2>
+      <p class="text-muted">{{ product.category }}</p>
+      <p class="fs-4 text-success fw-bold">{{ product.price | currency:'TND':'symbol':'1.0-0' }}</p>
+
+      <p>
+        <strong>Disponibilité :</strong>
+        <span [ngClass]="product.stock && product.stock > 0 ? 'text-success' : 'text-danger'">
+            {{ product.stock && product.stock > 0 ? 'En stock' : 'Rupture de stock' }}
+        </span>
+
+      </p>
+
+      <p>{{ product.description }}</p>
+
+      <h5>Caractéristiques :</h5>
+      <ul>
+        <li *ngFor="let spec of product.specs">{{ spec }}</li>
+      </ul>
+
+      <!-- Quantité -->
+      <div class="d-flex align-items-center my-3">
+        <app-button
+          class="me-2"
+          label="-"
+          variant="secondary"
+          size="sm"
+          (pressed)="decreaseQuantity()"
+        ></app-button>
+        <input
+          type="number"
+          class="form-control text-center mx-2"
+          style="width: 70px;"
+          [(ngModel)]="quantity"
+          min="1"
+        />
+        <app-button
+          class="ms-2"
+          label="+"
+          variant="secondary"
+          size="sm"
+          (pressed)="increaseQuantity()"
+        ></app-button>
+      </div>
+
+      <app-button
+        class="mt-2"
+        label="Ajouter au panier"
+        variant="primary"
+        [fullWidth]="true"
+        [disabled]="!product.stock || product.stock <= 0"
+        ariaLabel="Ajouter le produit au panier"
+        (pressed)="addToCart()"
+      >
+        <i class="bi bi-cart-plus"></i>
+      </app-button>
+
+      <!-- Avis clients -->
+      <div *ngIf="product.reviews?.length" class="mt-4">
+        <h5>Évaluations et avis clients :</h5>
+        <div *ngFor="let review of product.reviews" class="border-bottom py-2">
+          <strong>{{ review.user }}</strong>
+          <span class="text-warning ms-2">★ {{ review.rating }}</span>
+          <p class="mb-0">{{ review.comment }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Produits similaires -->
+  <div *ngIf="similarProducts.length" class="mt-5">
+    <h4>Produits similaires</h4>
+    <div class="row">
+      <div *ngFor="let item of similarProducts" class="col-md-3 col-sm-6 mb-4">
+        <div class="card h-100 shadow-sm text-center">
+        <img [src]="item.images && item.images.length > 0 ? item.images[0] : item.image" class="card-img-top" alt="similar product" />
+          <div class="card-body">
+            <h6 class="fw-bold">{{ item.name }}</h6>
+            <p class="text-success">{{ item.price | currency:'TND':'symbol':'1.0-0' }}</p>
+            <a [routerLink]="['/product', item.id]" class="btn btn-outline-primary btn-sm">
+              Voir le produit
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

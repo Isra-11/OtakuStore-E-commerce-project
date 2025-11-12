@@ -1,0 +1,24 @@
+.gallery-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.gallery-img:hover {
+  transform: scale(1.05);
+}
+
+.gallery-img.selected {
+  border: 2px solid #007bff;
+}
+
+.card img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.text-success {
+  font-weight: bold;
+}

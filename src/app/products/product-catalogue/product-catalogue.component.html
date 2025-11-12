@@ -1,3 +1,4 @@
+<app-header></app-header>
 <div class="container my-5">
   <h2 class="fw-bold text-center mb-4"> Product Catalogue</h2>
 
@@ -40,23 +41,6 @@
   <!-- Products -->
   <app-product-list [products]="filteredProducts"></app-product-list>
 
-  <!-- Pagination -->
-  <div class="d-flex justify-content-center mt-4">
-    <nav>
-      <ul class="pagination">
-        <li class="page-item" [class.disabled]="currentPage === 1">
-          <button class="page-link" (click)="changePage(currentPage - 1)">Previous</button>
-        </li>
 
-        <li class="page-item" [class.active]="i === currentPage"
-            *ngFor="let i of [].constructor(Math.ceil(allProducts.length / pageSize)); let idx = index">
-          <button class="page-link" (click)="changePage(idx + 1)">{{ idx + 1 }}</button>
-        </li>
-
-        <li class="page-item" [class.disabled]="currentPage >= allProducts.length / pageSize">
-          <button class="page-link" (click)="changePage(currentPage + 1)">Next</button>
-        </li>
-      </ul>
-    </nav>
-  </div>
 </div>
+<app-footer></app-footer>

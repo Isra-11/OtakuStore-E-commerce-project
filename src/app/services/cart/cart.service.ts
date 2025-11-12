@@ -1,16 +1,27 @@
 import { Injectable } from '@angular/core';
 import { Product } from '../../models/product.model';
 import { BehaviorSubject } from 'rxjs';
+import { AuthService } from '../auth/auth.service'; 
 
 @Injectable({
   providedIn: 'root'
 })
 export class CartService {
-  private cartKey = 'cartItems';
-  private cartCountSubject = new BehaviorSubject<number>(this.getCartItems().length);
+  private cartCountSubject = new BehaviorSubject<number>(0);
   cartCount$ = this.cartCountSubject.asObservable();
+
+  constructor(private authService: AuthService) {
+    this.cartCountSubject.next(this.getCartItems().length);
+  }
+
+  // unique key
+  private getCartKey(): string {
+    const currentUser = this.authService.getCurrentUser();
+    return currentUser ? `cartItems_${currentUser.email}` : 'cartItems_guest';
+  }
+
   getCartItems(): Product[] {
-    return JSON.parse(localStorage.getItem(this.cartKey) || '[]');
+    return JSON.parse(localStorage.getItem(this.getCartKey()) || '[]');
   }
 
   addToCart(product: Product) {
@@ -18,14 +29,12 @@ export class CartService {
     const existing = cart.find(item => item.id === product.id);
 
     if (existing) {
-      // Si le produit existe déjà → on augmente la quantité
       existing.quantity = (existing.quantity || 1) + 1;
     } else {
-      // Sinon on l’ajoute avec quantité 1
       cart.push({ ...product, quantity: 1 });
     }
 
-    localStorage.setItem(this.cartKey, JSON.stringify(cart));
+    localStorage.setItem(this.getCartKey(), JSON.stringify(cart));
     this.cartCountSubject.next(cart.length);
   }
 
@@ -35,7 +44,7 @@ export class CartService {
 
     if (item) {
       item.quantity = newQuantity;
-      localStorage.setItem(this.cartKey, JSON.stringify(cart));
+      localStorage.setItem(this.getCartKey(), JSON.stringify(cart));
       this.cartCountSubject.next(cart.length);
     }
   }
@@ -43,14 +52,13 @@ export class CartService {
   removeFromCart(productId: number) {
     let cart = this.getCartItems();
     cart = cart.filter(item => item.id !== productId);
-    localStorage.setItem(this.cartKey, JSON.stringify(cart));
+    localStorage.setItem(this.getCartKey(), JSON.stringify(cart));
     this.cartCountSubject.next(cart.length);
   }
 
   clearCart() {
-    localStorage.removeItem(this.cartKey);
+    localStorage.removeItem(this.getCartKey());
     this.cartCountSubject.next(0);
-
   }
 
   getCartTotal(): number {
