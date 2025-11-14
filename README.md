@@ -1,59 +1,127 @@
 # OtakuStore
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.2.
+## Description du projet
+OtakuStore est une application e-commerce dédiée aux produits liés à la culture otaku (figurines, mangas, accessoires…).  
+L'application est développée en Angular 19, utilisant des composants standalone pour une architecture moderne.  
+Elle propose un catalogue de produits, un panier, une wishlist, un système de checkout et un historique des commandes.
 
-## Development server
+---
 
-To start a local development server, run:
-
+## Création du projet OtakuStore
 ```bash
+ng new otakustore
+
+##Options utilisées :
+
+Style choisi : CSS
+
+Routing : Oui (Yes)
+
+Strict mode : Oui
+
+# Installation des bibliothèques nécessaires
+##Bootstrap :
+npm install bootstrap
+
+##Font Awesome (icônes) :
+npm install @fortawesome/fontawesome-free
+
+# Création des services personnalisés
+##Service d’authentification :
+ng generate service services/auth/auth
+
+##Service du panier :
+ng generate service services/cart/cart
+
+##Service des produits :
+ng generate service services/product/product
+
+##Service wishlist :
+ng generate service services/wishlist/wishlist
+
+##Service des commandes :
+ng generate service services/order/order
+
+# Création des composants principaux
+##Layouts
+
+Header :
+ng generate component layouts/header --standalone
+
+Footer :
+ng generate component layouts/footer --standalone
+
+##Pages principales
+
+Home :
+ng generate component home --standalone
+
+Login :
+ng generate component auth/login --standalone
+
+Register :
+ng generate component auth/register --standalone
+
+Product Catalogue :
+ng generate component products/product-catalogue --standalone
+
+Product Detail :
+ng generate component products/product-detail --standalone
+
+Cart :
+ng generate component cart/cart --standalone
+
+Checkout :
+ng generate component checkout/checkout --standalone
+
+Order Confirmation :
+ng generate component checkout/order-confirmation --standalone
+
+
+##Pages utilisateur
+Profile :
+ng generate component user/profile --standalone
+
+Order History :
+ng generate component user/order-history --standalone
+
+Wishlist :
+ng generate component user/wishlist --standalone
+
+Address Book :
+ng generate component user/address-book --standalone
+
+##Composants partagés
+Product List :
+ng generate component products/product-list --standalone
+
+Product Card :
+ng generate component products/product-card --standalone
+
+Button :
+ng generate component shared/button --standalone
+
+
+#Interfaces
+
+Produit :
+src/app/models/product.model.ts
+
+Commande :
+src/app/models/order.model.ts
+
+Catégorie :
+src/app/models/cartegory.model.ts
+
+#Mock de données
+Création d’un fichier mock pour les produits :
+src/app/data/mock-data.ts
+
+#Routing
+
+Fichier src/app/app.routes.ts avec routes configurées pour toutes les pages et lazy-loading pour les composants standalone.
+
+#Démarrer le projet
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
