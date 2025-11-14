@@ -1,0 +1,98 @@
+<app-header></app-header>
+
+<section class="orders-page">
+  <div class="container">
+    <h2 class="page-title">Order History</h2>
+
+    <div *ngIf="orders.length === 0" class="empty-state card">
+      <h3>No orders found</h3>
+      <p>You haven't placed any orders yet. Let's discover some Otaku treasures!</p>
+      <app-button
+        variant="primary"
+        buttonClass="px-4"
+        label="Browse the store"
+        routerLink="/products"
+      ></app-button>
+    </div>
+
+    <div *ngIf="orders.length > 0" class="orders-list">
+      <article
+        class="card order-card"
+        *ngFor="let order of orders; trackBy: trackByOrderId"
+      >
+        <header class="order-header">
+          <div>
+            <h3>Order {{ order.id }}</h3>
+            <p>Placed on {{ order.createdAt | date:'longDate' }}</p>
+          </div>
+          <div class="order-summary">
+            <span>{{ order.summary.total | currency:'TND' }}</span>
+            <small>{{ order.items.length }} item(s)</small>
+          </div>
+          <button class="toggle-btn" type="button" (click)="toggleOrderDetails(order.id)">
+            {{ expandedOrderId === order.id ? 'Hide' : 'Details' }}
+          </button>
+        </header>
+
+        <section class="order-body" *ngIf="expandedOrderId === order.id">
+          <div class="order-items">
+            <div class="order-item" *ngFor="let item of order.items">
+              <img [src]="item.image" [alt]="item.name" />
+              <div class="details">
+                <strong>{{ item.name }}</strong>
+                <p>Qty : {{ item.quantity }}</p>
+              </div>
+              <span>{{ (item.price * item.quantity) | currency:'TND' }}</span>
+            </div>
+          </div>
+
+          <div class="order-info-grid">
+            <div class="card info-card">
+              <h4>Shipping</h4>
+              <p>
+                {{ order.shippingAddress.fullName }}<br />
+                {{ order.shippingAddress.addressLine1 }}<br />
+                <ng-container *ngIf="order.shippingAddress.addressLine2">
+                  {{ order.shippingAddress.addressLine2 }}<br />
+                </ng-container>
+                {{ order.shippingAddress.postalCode }} {{ order.shippingAddress.city }}<br />
+                {{ order.shippingAddress.country }}
+              </p>
+            </div>
+
+            <div class="card info-card">
+              <h4>Contact</h4>
+              <p>
+                {{ order.shippingAddress.email }}<br />
+                {{ order.shippingAddress.phone }}
+              </p>
+            </div>
+
+            <div class="card info-card">
+              <h4>Delivery Method</h4>
+              <p>
+                {{ order.delivery.label }}<br />
+                <small>{{ order.delivery.description }} · {{ order.delivery.eta }}</small>
+              </p>
+            </div>
+
+            <div class="card info-card">
+              <h4>Payment</h4>
+              <p *ngIf="order.payment.method === 'card'">
+                Credit/Debit Card **** {{ order.payment.cardNumberLast4 }}
+              </p>
+              <p *ngIf="order.payment.method === 'paypal'">PayPal</p>
+              <p *ngIf="order.payment.method === 'cod'">Cash on Delivery</p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>
+
+
+
+

@@ -1,0 +1,115 @@
+<app-header></app-header>
+
+<section class="confirmation-page" *ngIf="order as currentOrder">
+  <div class="container">
+    <div class="card success-card">
+      <div class="icon">✅</div>
+      <h2>Thank you for your order !</h2>
+      <p class="subtitle">
+        Your order <strong>{{ currentOrder.id }}</strong> has been successfully recorded on
+        {{ currentOrder.createdAt | date:'longDate' }}.
+      </p>
+      <p class="help-text">
+        A confirmation email has just been sent to you with all the details.
+      </p>
+      <div class="actions">
+        <app-button
+          variant="primary"
+          buttonClass="px-4"
+          label="Continue Shopping"
+          (pressed)="backToShop()"
+        ></app-button>
+        <a routerLink="/" class="link">Back to Homepage</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card summary-card">
+        <h3>Order Details</h3>
+        <ul class="items">
+          <li *ngFor="let item of currentOrder.items" class="item">
+            <img [src]="item.image" [alt]="item.name" />
+            <div>
+              <strong>{{ item.name }}</strong>
+              <p>Qty : {{ item.quantity }}</p>
+            </div>
+            <span>{{ (item.price * item.quantity) | currency:'TND' }}</span>
+          </li>
+        </ul>
+        <div class="totals">
+          <div>
+            <span>Subtotal</span>
+            <span>{{ currentOrder.summary.subtotal | currency:'TND' }}</span>
+          </div>
+          <div>
+            <span>Shipping
+</span>
+            <span>{{ currentOrder.summary.shipping === 0 ? 'Free' : (currentOrder.summary.shipping | currency:'TND') }}</span>
+          </div>
+        </div>
+        <div class="total-amount">
+          <span>Total</span>
+          <strong>{{ currentOrder.summary.total | currency:'TND' }}</strong>
+        </div>
+      </div>
+
+      <div class="card info-card">
+        <h3>Delivery</h3>
+        <ul class="order-info">
+          <li>
+            <span>Adresse</span>
+            <p>
+              {{ currentOrder.shippingAddress.fullName }}<br />
+              {{ currentOrder.shippingAddress.addressLine1 }}<br />
+              <ng-container *ngIf="currentOrder.shippingAddress.addressLine2">
+                {{ currentOrder.shippingAddress.addressLine2 }}<br />
+              </ng-container>
+              {{ currentOrder.shippingAddress.postalCode }} {{ currentOrder.shippingAddress.city }}<br />
+              {{ currentOrder.shippingAddress.country }}
+            </p>
+          </li>
+          <li>
+            <span>Contact</span>
+            <p>
+              {{ currentOrder.shippingAddress.email }}<br />
+              {{ currentOrder.shippingAddress.phone }}
+            </p>
+          </li>
+          <li>
+            <span>Delivery Method</span>
+            <p>
+              {{ currentOrder.delivery.label }}<br />
+              <small>{{ currentOrder.delivery.description }} · {{ currentOrder.delivery.eta }}</small>
+            </p>
+          </li>
+        </ul>
+
+        <h3 class="mt-4">Payment</h3>
+        <p *ngIf="currentOrder.payment.method === 'card'">
+          Card ending in ****{{ currentOrder.payment.cardNumberLast4 }}
+        </p>
+        <p *ngIf="currentOrder.payment.method === 'paypal'">PayPal</p>
+        <p *ngIf="currentOrder.payment.method === 'cod'">Cash on Delivery</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="empty-state" *ngIf="!order">
+  <div class="card">
+    <h2>Your order cannot be found</h2>
+    <p>We could not find a recent order. Return to your cart to complete your purchase.</p>
+    <div class="actions">
+      <app-button
+        variant="primary"
+        label="Back to Cart"
+        buttonClass="px-4"
+        routerLink="/cart"
+      ></app-button>
+      <a routerLink="/products" class="link">Or continue shopping</a>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>
+

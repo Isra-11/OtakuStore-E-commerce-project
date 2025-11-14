@@ -1,5 +1,20 @@
-<div class="card product-card border-0 shadow-sm h-100"  style="cursor: pointer;">
-  <img [src]="product.image" class="card-img-top p-2" (click)="goToDetails()" alt="{{ product.name }}">
+<div class="card product-card border-0 shadow-sm h-100" style="cursor: pointer;">
+  <button
+    type="button"
+    class="wishlist-toggle"
+    [class.active]="isFavorite"
+    (click)="toggleWishlist($event)"
+    aria-label="Add to Favorites"
+  >
+    <i class="bi" [ngClass]="isFavorite ? 'bi-heart-fill' : 'bi-heart'"></i>
+  </button>
+
+  <img
+    [src]="product.image"
+    class="card-img-top p-2"
+    (click)="goToDetails()"
+    [alt]="product.name"
+  />
 
   <div class="card-body text-center">
     <h5 class="card-title fw-bold">{{ product.name }}</h5>

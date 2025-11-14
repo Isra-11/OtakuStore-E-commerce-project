@@ -1,0 +1,50 @@
+<app-header></app-header>
+
+<section class="wishlist-page">
+  <div class="container">
+    <h2 class="page-title">My Favorites</h2>
+
+    <div *ngIf="wishlist.length === 0" class="card empty-state">
+      <h3>No items in the list</h3>
+      <p>Add your favorite products to find them easily.</p>
+      <app-button
+        variant="primary"
+        label="Explore Products"
+        buttonClass="px-4"
+        routerLink="/products"
+      ></app-button>
+    </div>
+
+    <div *ngIf="wishlist.length > 0" class="grid">
+      <div class="card item-card" *ngFor="let product of wishlist">
+        <button class="remove-btn" type="button" (click)="removeFromWishlist(product.id)">
+          ✕
+        </button>
+
+        <img [src]="product.image" [alt]="product.name" />
+
+        <h3>{{ product.name }}</h3>
+        <p class="category">{{ product.category }}</p>
+        <p class="price">{{ product.price | currency:'TND' }}</p>
+
+        <div class="actions">
+          <app-button
+            variant="primary"
+            label="Add to Cart"
+            buttonClass="w-100"
+            (pressed)="addToCart(product)"
+          ></app-button>
+          <a [routerLink]="['/product', product.id]" class="link">
+            View Product
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>
+
+
+
+

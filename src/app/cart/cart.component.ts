@@ -57,10 +57,9 @@ export class CartComponent implements OnInit {
 
   proceedToCheckout(): void {
     if (!this.authService.isLoggedIn()) {
-      alert('You must log in first!');
+      alert('Veuillez vous connecter pour continuer.');
       this.router.navigate(['/login']);
     }else{
-      alert('Proceeding to payment...');
       this.router.navigate(['/checkout']);
     }
   }

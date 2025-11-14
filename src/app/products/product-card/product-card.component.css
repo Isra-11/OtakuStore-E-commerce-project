@@ -1,6 +1,7 @@
 .product-card {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   border-radius: 12px;
+  position: relative;
 }
 
 .product-card:hover {
@@ -26,4 +27,34 @@
 .btn {
   border-radius: 20px;
   font-weight: 500;
+}
+
+.wishlist-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 9999px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: #6366f1;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.2);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.wishlist-toggle:hover {
+  transform: scale(1.05);
+  background: #6366f1;
+  color: #fff;
+}
+
+.wishlist-toggle.active {
+  background: #6366f1;
+  color: #fff;
 }

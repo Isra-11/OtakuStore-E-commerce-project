@@ -1,0 +1,173 @@
+.orders-page {
+  background: #f8fafc;
+  min-height: 100vh;
+  padding: 3rem 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: #1f2937;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+}
+
+.empty-state h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  color: #4b5563;
+  margin-bottom: 1.5rem;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.order-card {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.order-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.order-header h3 {
+  margin: 0;
+  color: #111827;
+}
+
+.order-header p {
+  margin: 0.25rem 0 0;
+  color: #6b7280;
+}
+
+.order-summary {
+  text-align: right;
+}
+
+.order-summary span {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111827;
+  display: block;
+}
+
+.order-summary small {
+  color: #6b7280;
+}
+
+.toggle-btn {
+  border: none;
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background: #e0e7ff;
+}
+
+.order-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #f1f5f9;
+}
+
+.order-item img {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.order-item .details {
+  flex: 1;
+}
+
+.order-item span {
+  font-weight: 600;
+  color: #111827;
+}
+
+.order-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.info-card {
+  padding: 1.25rem;
+}
+
+.info-card h4 {
+  margin: 0 0 0.75rem;
+  color: #111827;
+}
+
+.info-card p {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .order-header {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+  }
+
+  .order-summary {
+    text-align: left;
+  }
+}
+
+
+
+

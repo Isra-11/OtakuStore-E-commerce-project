@@ -29,6 +29,15 @@
       <span class="text-white me-3">
         👋 Welcome, <strong>{{ currentUser.email.split('@')[0] }}</strong>
       </span>
+      <a class="nav-link text-white me-3" routerLink="/user/wishlist">
+        <i class="bi bi-heart-fill"></i> Favorites
+      </a>
+      <a class="nav-link text-white me-3" routerLink="/user/profile">
+        <i class="bi bi-person-lines-fill"></i> Profile
+      </a>
+      <a class="nav-link text-white me-3" routerLink="/user/orders">
+        <i class="bi bi-receipt"></i> Orders
+      </a>
       <app-button
         variant="outline-danger"
         size="sm"

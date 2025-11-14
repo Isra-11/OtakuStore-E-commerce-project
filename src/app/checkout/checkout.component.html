@@ -1,0 +1,160 @@
+<app-header></app-header>
+
+<section class="checkout-page">
+  <div class="container">
+    <h2 class="page-title">Complete Your Order</h2>
+
+    <div class="grid">
+      <form [formGroup]="checkoutForm" (ngSubmit)="submitOrder()" class="card form-card">
+        <h3 class="card-title">Shipping Address</h3>
+
+        <div class="form-grid">
+          <label>
+            Full Name *
+            <input type="text" formControlName="fullName" placeholder="write your name" />
+          </label>
+
+          <label>
+            Email *
+            <input type="email" formControlName="email" placeholder="yourEmail.gmail.com" />
+          </label>
+
+          <label>
+            Phone *
+            <input type="tel" formControlName="phone" placeholder="+216 00 000 000" />
+          </label>
+
+          <label class="full-width">
+            Address *
+            <input type="text" formControlName="addressLine1" placeholder="12 rue de jardin" />
+          </label>
+
+          <label class="full-width">
+            Apartment, suite, etc.
+            <input type="text" formControlName="addressLine2" placeholder="Appartment, bâtiment, etc." />
+          </label>
+
+          <label>
+            City *
+            <input type="text" formControlName="city" placeholder="Tunis" />
+          </label>
+
+          <label>
+            Postal Code *
+            <input type="text" formControlName="postalCode" placeholder="1001" />
+          </label>
+
+          <label>
+            Country *
+            <input type="text" formControlName="country" />
+          </label>
+        </div>
+
+        <h3 class="card-title mt-4">Shipping Method</h3>
+        <div class="delivery-options">
+          <label *ngFor="let option of deliveryOptions" class="delivery-card">
+            <input
+              type="radio"
+              formControlName="deliveryMethod"
+              [value]="option.id"
+            />
+            <div class="delivery-content">
+              <div>
+                <strong>{{ option.label }}</strong>
+                <p>{{ option.description }}</p>
+              </div>
+              <span class="price" [class.free]="option.cost === 0">
+                {{ option.cost === 0 ? 'Gratuit' : (option.cost | currency:'TND') }}
+              </span>
+            </div>
+          </label>
+        </div>
+
+        <h3 class="card-title mt-4">Payment</h3>
+   
+
+        <div class="payment-methods">
+          <label>
+            <input type="radio" formControlName="paymentMethod" value="card" />
+            Credit/Debit Card
+          </label>
+          <label>
+            <input type="radio" formControlName="paymentMethod" value="paypal" />
+            PayPal
+          </label>
+          <label>
+            <input type="radio" formControlName="paymentMethod" value="cod" />
+            Cash on Delivery
+          </label>
+        </div>
+
+        <div class="form-grid mt-3" *ngIf="checkoutForm.get('paymentMethod')?.value === 'card'">
+          <label class="full-width">
+            Name on Card *
+            <input type="text" formControlName="cardholderName" placeholder="Sailor Moon" />
+          </label>
+          <label>
+            Card Number *
+            <input type="text" maxlength="16" formControlName="cardNumber" placeholder="4242 4242 4242 4242" />
+          </label>
+          <label>
+            Expiry Date *
+            <input type="text" formControlName="expiry" placeholder="MM/AA" />
+          </label>
+          <label>
+            CVV *
+            <input type="text" maxlength="3" formControlName="cvv" placeholder="123" />
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <a routerLink="/cart" class="link"> Back to Cart</a>
+          <app-button
+            type="submit"
+            variant="primary"
+            buttonClass="px-4"
+            label="Confirm and Pay"
+          ></app-button>
+        </div>
+      </form>
+
+      <aside class="card summary-card">
+        <h3 class="card-title">Order Summary</h3>
+
+        <ul class="items">
+          <li *ngFor="let item of cartItems" class="item">
+            <img [src]="item.image" [alt]="item.name" />
+            <div>
+              <strong>{{ item.name }}</strong>
+              <p>Qty : {{ item.quantity || 1 }}</p>
+            </div>
+            <span>{{ (item.price * (item.quantity || 1)) | currency:'TND' }}</span>
+          </li>
+        </ul>
+
+        <div class="totals">
+          <div>
+            <span>Subtotal</span>
+            <span>{{ subtotal | currency:'TND' }}</span>
+          </div>
+          <div>
+            <span>Shipping</span>
+            <span>{{ shippingCost === 0 ? 'Free' : (shippingCost | currency:'TND') }}</span>
+          </div>
+        </div>
+
+        <div class="total-amount">
+          <span>Total</span>
+          <strong>{{ total | currency:'TND' }}</strong>
+        </div>
+
+        <div class="secure-note">
+          🔒 Secure Payment & Protected Data
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>
+

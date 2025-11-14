@@ -1,0 +1,121 @@
+<app-header></app-header>
+
+<section class="addresses-page" *ngIf="addressForm">
+  <div class="container">
+    <h2 class="page-title">My Addresses</h2>
+
+    <div class="grid">
+      <form [formGroup]="addressForm" (ngSubmit)="submitAddress()" class="card form-card">
+        <h3>{{ editingAddressId ? 'Modifier une adresse' : 'Ajouter une adresse' }}</h3>
+
+        <label>
+          Label
+          <input type="text" formControlName="label" placeholder="Maison, Bureau..." />
+        </label>
+
+        <label>
+          Full Name *
+          <input type="text" formControlName="fullName" placeholder="Nom et prénom" />
+        </label>
+
+        <label>
+          Phone  *
+          <input type="tel" formControlName="phone" placeholder="+216 00 000 000" />
+        </label>
+
+        <label>
+          Adress *
+          <input type="text" formControlName="addressLine1" placeholder="Numéro et rue" />
+        </label>
+
+        <label>
+          Address Line 2
+          <input type="text" formControlName="addressLine2" placeholder="Appartement, étage..." />
+        </label>
+
+        <div class="grid-inline">
+          <label>
+            City  *
+            <input type="text" formControlName="city" placeholder="Ville" />
+          </label>
+
+          <label>
+            Postal Code *
+            <input type="text" formControlName="postalCode" placeholder="Code postal" />
+          </label>
+        </div>
+
+        <label>
+          Country  *
+          <input type="text" formControlName="country" />
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" formControlName="isPrimary" />
+          Set as default address
+        </label>
+
+        <div class="form-actions">
+          <app-button
+            type="submit"
+            variant="primary"
+            label="{{ editingAddressId ? 'Update' : 'Add Address' }}"
+          ></app-button>
+
+          <app-button
+            *ngIf="editingAddressId"
+            type="button"
+            variant="outline-secondary"
+            label="Cancel"
+            (pressed)="cancelEdit()"
+          ></app-button>
+        </div>
+      </form>
+
+      <div class="card list-card">
+        <h3>Saved Addresses</h3>
+
+        <div *ngIf="addresses.length === 0" class="empty-state">
+          <p>No saved addresses. Add your first address!</p>
+        </div>
+
+        <ul *ngIf="addresses.length > 0">
+          <li *ngFor="let address of addresses" [class.primary]="address.isPrimary">
+            <div class="address-header">
+              <strong>{{ address.label || 'No Label' }}</strong>
+              <span *ngIf="address.isPrimary" class="badge">Default</span>
+            </div>
+            <p>
+              {{ address.fullName }}<br />
+              {{ address.addressLine1 }}<br />
+              <ng-container *ngIf="address.addressLine2">
+                {{ address.addressLine2 }}<br />
+              </ng-container>
+              {{ address.postalCode }} {{ address.city }}<br />
+              {{ address.country }}<br />
+              <small>{{ address.phone }}</small>
+            </p>
+
+            <div class="actions">
+              <button type="button" class="link" (click)="editAddress(address)">Edit</button>
+              <button type="button" class="link danger" (click)="deleteAddress(address.id)">
+                Delete
+              </button>
+              <button
+                type="button"
+                class="link"
+                *ngIf="!address.isPrimary"
+                (click)="setPrimary(address.id)"
+              >
+                Set as Default
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>
+

@@ -5,10 +5,6 @@ import { ProductListComponent } from './products/product-list/product-list.compo
 import { CartComponent } from './cart/cart.component';
 import { LoginComponent } from './auth/login/login.component';
 import { RegisterComponent } from './auth/register/register.component';
-import { UserProfileComponent } from './user/user-profile/user-profile.component';
-import { OrderHistoryComponent } from './user/order-history/order-history.component';
-import { WishlistComponent } from './user/wishlist/wishlist.component';
-import { AddressBookComponent } from './user/address-book/address-book.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -22,18 +18,49 @@ export const routes: Routes = [
     loadComponent: () => import('./products/product-detail/product-detail.component').then(m => m.ProductDetailComponent) 
   },
   { path: 'cart', component: CartComponent },
+  {
+    path: 'checkout',
+    loadComponent: () =>
+      import('./checkout/checkout.component').then((m) => m.CheckoutComponent)
+  },
+  {
+    path: 'order-confirmation',
+    loadComponent: () =>
+      import('./checkout/order-confirmation/order-confirmation.component').then(
+        (m) => m.OrderConfirmationComponent
+      )
+  },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   {
-  path: 'user',
-  children: [
-    { path: 'profile', component: UserProfileComponent },
-    { path: 'orders', component: OrderHistoryComponent },
-    { path: 'wishlist', component: WishlistComponent },
-    { path: 'addresses', component: AddressBookComponent },
-  ]
-}
-
+    path: 'user',
+    children: [
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('./user/profile/profile.component').then((m) => m.ProfileComponent)
+      },
+      {
+        path: 'orders',
+        loadComponent: () =>
+          import('./user/order-history/order-history.component').then(
+            (m) => m.OrderHistoryComponent
+          )
+      },
+      {
+        path: 'wishlist',
+        loadComponent: () =>
+          import('./user/wishlist/wishlist.component').then((m) => m.WishlistComponent)
+      },
+      {
+        path: 'addresses',
+        loadComponent: () =>
+          import('./user/address-book/address-book.component').then(
+            (m) => m.AddressBookComponent
+          )
+      }
+    ]
+  },
 ];
 
 @NgModule({

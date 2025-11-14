@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ProductService } from '../../services/product/product.service';
 import { CartService } from '../../services/cart/cart.service';
@@ -9,6 +9,8 @@ import { RouterModule } from '@angular/router';
 import { HeaderComponent } from '../../layouts/header/header.component';
 import { FooterComponent } from '../../layouts/footer/footer.component';
 import { ButtonComponent } from '../../shared/button/button.component';
+import { WishlistService } from '../../services/wishlist/wishlist.service';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-product-detail',
   standalone: true,
@@ -16,18 +18,21 @@ import { ButtonComponent } from '../../shared/button/button.component';
   templateUrl: './product-detail.component.html',
   styleUrls: ['./product-detail.component.css']
 })
-export class ProductDetailComponent implements OnInit {
+export class ProductDetailComponent implements OnInit, OnDestroy {
   product?: Product;
   similarProducts: Product[] = [];
   selectedImage: string = '';
   quantity: number = 1;
   relatedImages: string[] = [];
+  isFavorite = false;
+  private subscription?: Subscription;
 
 
   constructor(
     private route: ActivatedRoute,
     private productService: ProductService,
-    private cartService: CartService
+    private cartService: CartService,
+    private wishlistService: WishlistService
   ) {}
 
   ngOnInit(): void {
@@ -36,12 +41,23 @@ export class ProductDetailComponent implements OnInit {
     this.loadProduct(id);
     window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll en haut à chaque produit
   });
+
+    this.subscription = this.wishlistService.wishlist$.subscribe(() => {
+      if (this.product) {
+        this.isFavorite = this.wishlistService.isInWishlist(this.product.id);
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.subscription?.unsubscribe();
   }
 
   loadProduct(id: number): void {
     const product = this.productService.getProductById(id);
     if (product) {
       this.product = product;
+      this.isFavorite = this.wishlistService.isInWishlist(product.id);
       
       //Images Table
       const allImages = product.images && product.images.length > 0 
@@ -85,5 +101,13 @@ export class ProductDetailComponent implements OnInit {
       }
       alert(`${this.quantity} produit(s) ajouté(s) au panier !`);
     }
+  }
+
+  toggleWishlist(): void {
+    if (!this.product) {
+      return;
+    }
+    this.wishlistService.toggleWishlist(this.product);
+    this.isFavorite = this.wishlistService.isInWishlist(this.product.id);
   }
 }
